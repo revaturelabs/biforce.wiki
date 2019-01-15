@@ -7,3 +7,8 @@
 What is BiForce?
 
 BiForce is a ?  
+
+## User Guide
+
+***
+
