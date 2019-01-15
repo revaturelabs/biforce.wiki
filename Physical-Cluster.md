@@ -2,4 +2,5 @@
 
 # Installing Hadoop on Xubuntu
 
-1. 
+1. Find IP address of machine:  
+> ifconfig
