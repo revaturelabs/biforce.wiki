@@ -1,5 +1,3 @@
-## Spark Team
-
 ***
 
 Spark teams goals...
