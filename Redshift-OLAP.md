@@ -1,6 +1,6 @@
 ![Revature Logo](https://github.com/pjw6193/caliber/raw/master/images/rev-brand.png)
 
-# Redshift & OLAP Team
+## Redshift & OLAP Team
 
 The goals of the Redshift/OLAP team are:
 - Set up connection to S3 bucket and store outputs from processing in it.
