@@ -1,5 +1,3 @@
-***
-
 Spark teams goals...
 
 Documentation
