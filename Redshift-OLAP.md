@@ -1,5 +1,10 @@
 ## Redshift & OLAP Team
 
+# Goals
+- Set up connection to S3 bucket and store outputs from processing in it.
+- Connect to Redshift and pull data from S3 into a table.
+- Connect Power BI to Redshift and create a report from the data.
+
 ## S3
 - To set up access to the S3 bucket:
   - Install the AWS CLI
