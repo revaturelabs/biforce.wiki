@@ -21,7 +21,7 @@
 Indicators represent analysis on a single battery.
 >Those who scored similarly(+/- 10) on each of the first 3 test types(Verbal,Exam,Project) tests taken in periods 1, 2, and 3
 
-###Steps to find indicator
+###### Steps to find indicator
 1. Filter the sample data to contain only the batteries that passed, failed, or made it to late stage training.
 2. Find those that scored similarly to the analyzed battery id (+/-10)
 3. Divide the amount of people who scored similarly and failed by all those who scored similarly
