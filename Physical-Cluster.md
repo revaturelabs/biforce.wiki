@@ -61,7 +61,7 @@ Save and exit the master file.
 Add the following to the slave file  
 **master**  
 **slave**  
-Master must be on the first line and slave must be on the second.
+Master must be on the first line and slave must be on the second.  
 Save and exit the slave file.  
 16. Edit slaves file on the slave nodes  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/slaves`  
