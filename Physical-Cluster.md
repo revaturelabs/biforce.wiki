@@ -147,18 +147,22 @@ Add the following properties between the configuration tags
 Save and exit the yarn-site.xml file.  
 23. Format the namenode  
 `hadoop namenode -format`  
-24.  Start the Hadoop services
+24.  Start the Hadoop services  
 `~./sbin/start-all.sh`  
 24. Check services are running  
 `jps`  
 Should have the following running:  
-NameNode, SecondaryNameNode, DataNode, ResourceManager, NodeManager.  
+NameNode  
+SecondaryNameNode  
+DataNode  
+ResourceManager  
+NodeManager  
 25. These services can also be viewed through the browser at  
 _master:50070/dfshealth.html_.  
 26. A file system check can also be performed with  
 `hdfs fsck /`  
 27. There will be no directories in HDFS at this point.  
-To add directories
+To add directories  
 `hdfs dfs -mkdir /user/`  
 `hdfs dfs -mkdir /user/developer/`  
 These are the recommended names.  
