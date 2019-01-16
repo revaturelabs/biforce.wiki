@@ -6,9 +6,8 @@
 
 What is BiForce?
 
-BiForce is a ?  
+BiForce is a project conducted by Revature to improve its business decisions via reexamination of existing metrics and investigation into new metrics that will increase value of company assets. The goal is to leverage all relevant technologies to automate the process of data analysis within the business intelligence life cycle conducted on different departments within the company. The objective is to implement efficient algorithms for data processing via tools available within the Hadoop ecosystem that will run on a physical and cloud cluster.   
 
 ## User Guide
 
 ***
-
