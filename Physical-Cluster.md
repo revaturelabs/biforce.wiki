@@ -1,7 +1,12 @@
 ![Revature Logo](https://github.com/pjw6193/caliber/raw/master/images/rev-brand.png)
 
 Purpose, goals, difficulties, additions, etc.  
-
+# Purpose  
+The purpose of setting up a physical cluster is to use Hadoop's services to answer the question at hand.  While cloud computing is an option, some of Revature's clients may have their own physical cluster and as responsible contractors we need to be ready to set up, maintain, and execute jobs on these physical clusters.
+# Goals
+Our goal is to process the data on the physical cluster and obtain an answer.
+# Difficulties
+The only difficulty we experienced was time constraints.  We have access to many resources which guided our installation smoothly.  We only came across a few small errors, which we documented at the bottom of this guide.
 
 # Installing Hadoop on Xubuntu
 NOTES:  
