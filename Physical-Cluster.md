@@ -8,8 +8,8 @@ NOTES:
 * _developer_ is the username of the host machine throughout these instructions.
 * Java is already installed on all machines.
 * The versions mentioned here were the most recent at that time.  Be sure to get the most recent versions.
-Grayed out text represents commands in the CLI.
-Bold text represents text in files. 
+* Grayed out text represents commands in the CLI.
+* Bold text represents text in files. 
 1. Find IP address of machine  
 `ifconfig`
 2. Disable firewall restrictions  
