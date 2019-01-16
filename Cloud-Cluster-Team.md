@@ -1,4 +1,4 @@
-
+# Responsibilities 
 The main objective for the cloud cluster team was to run the spark job (jar) in AWS EMR cluster triggered remotely from a local computer. 
 
 There are many ways to trigger spark job remotely from a local computer in AWS EMR. We developed an ssh action in Oozie on a local machine which runs a bash script on the EMR cluster. The bash script conatin the "spark-submit" command and uploads the output to an AWS s3 bucket. 
