@@ -97,6 +97,38 @@ Add the following properties between the configuration tags
 <value\>/home/developer/hadoop-2.6.0/datanode\</value\>  
 </property\>  
 </configuration\>**  
-
+Save and exit the hdfs-site.xml file.  
+18. Edit hdfs-site.xml file on the slave nodes  
+`sudo vim ~/hadoop-2.6.0/etc/hadoop/hdfs-site.xml`  
+Add the following properties between the configuration tags  
+**\<configurtion\>  
+<property\>  
+<name\>dfs.replication\</name\>  
+<value\>2\</value\>  
+</property\>  
+<property\>
+<name\>dfs.permissions\</name\>  
+<value\>false\</value\>  
+</property>  
+<property\>  
+<name\>dfs.datanode.data.dir\</name\>
+<value\>/home/developer/hadoop-2.6.0/datanode\</value\>
+</property>**  
+Save and exit the hdfs-site.xml file.  
+19. Copy the template file mapred-site.xml.template as mapred-site.xml  
+to the same directory. This will be on both master and slave nodes.  
+`cd ~/hadoop-2.6.0/etc/hadoop/`  
+`cp mapred-site.xml.template mapred-site.xml`  
+20. Edit this mapred-site.xml file on both master and slave nodes
+`sudo vim mapred-site.xml`  
+Add the following properties between the configuration tags  
+**\<configuration>  
+<property\>  
+<name\>mapreduce.framework.name\</name\>  
+<value\>yarn\</value\>  
+</property\**  
+Save and exit the mapred-site.xml file.  
+21. Edit the yarn-site.xml file on both master and slave nodes  
+`sudo vim ~/hadoop-2.6.0/etc/hadoop/yarn-site.xml`  
 
 ..
