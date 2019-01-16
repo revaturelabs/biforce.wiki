@@ -56,5 +56,5 @@ Oozie.wf.application.path = /path_to_workflow_in_hdfs
 Oozie.use.system.libpath = true
 Oozie.action.ssh.allow.user.at.host = true
 ```
-#Notes: 
+# Notes: 
 <sup>1</sup> you nedd
