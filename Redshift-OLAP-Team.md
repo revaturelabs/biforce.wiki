@@ -40,6 +40,8 @@ Some improvements that could be made in future iterations:
     - Make sure, after the access key and secret key sections of the copy statement, use 'format as csv' to avoid
       running into "Delimiter not found" errors.
 
+- **The S3 bucket path and both access keys are not included in the pushed script, request access to the info as needed.**
+
 ## Microsoft Power BI
 - Power BI is a business analytic solution that allows visualize data and share information with the hole organization or
 publish it to web. Powerfull tool used to manage large amounts of records with the ability to connect to almost
