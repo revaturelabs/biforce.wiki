@@ -55,5 +55,5 @@ emr_hostname = emr_hostname@emr_ipaddress
 Oozie.wf.application.path = /path_to_workflow_in_hdfs
 Oozie.use.system.libpath = true
 Oozie.action.ssh.allow.user.at.host = true
-
+```
 <sup>[1](#if k)</sup>
