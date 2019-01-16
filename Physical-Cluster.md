@@ -128,7 +128,8 @@ Add the following properties between the configuration tags
 <property\>  
 <name\>mapreduce.framework.name\</name\>  
 <value\>yarn\</value\>  
-</property\>**  
+</property\>  
+</configuration\>**  
 Save and exit the mapred-site.xml file.  
 22. Edit the yarn-site.xml file on both master and slave nodes  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/yarn-site.xml`  
