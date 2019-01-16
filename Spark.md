@@ -10,7 +10,7 @@
 * Rich Libraries
 * * SparkSQL: Help porting existing data loads into a Spark backend with minimal rewriting of the application stack. Only SQL syntax needed.
 
-## Spark vs. Hadoop
+## Spark vs. MapReduce
 
 ## Our Process
 1. Load data into OLAP tool
