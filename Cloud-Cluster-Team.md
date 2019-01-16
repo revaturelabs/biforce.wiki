@@ -4,9 +4,9 @@ Please describe your purpose.  What you did, How you did it etc.
 
 The main objective for the cloud cluster team was to run the spark job (jar) in AWS EMR cluster triggered remotely from a local computer. 
 
-There are many way to trigger spark job remotely from a local computer in AWS EMR. The method that we used was to call ssh-action from oozie which runs a bash script with "spark-submit" command. 
+There are many ways to trigger spark job remotely from a local computer in AWS EMR. We developed an ssh action in Oozie on a local machine which runs a bash script on the EMR cluster. The bash script conatin the "spark-submit" command and uploads the output to an AWS s3 bucket. 
 
-The way this method works is that we connect to EMR using ssh-action from oozie<sup>*</sup>. Once we are connected, we already have a shell script file prepared in EMR that we run, which has "spark-submit" commands. Spark Jar, and input files for spark job was already put in place Aws EMR. The output of this spark job was migrated to s3 bucket so that OLAP team would analyze the output data for further analysis.
+We connect to EMR using ssh-action from oozie<sup>*</sup>. Once we are connected, a prepared shell script is run EMR which has "spark-submit" commands. Spark Jar, and input files for spark job have been put in place within the AWS EMR cluster. The output of this spark job is migrated to s3 bucket so that an OLAP team can analyze the output data for presentation.
 
 One slight problem with this method is that oozie would not know the status/progress of the spark job running in EMR. Hence, it runs "infinitely" from the perspective of Oozie. This job needs to be the final job in the oozie workflow. 
      
