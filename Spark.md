@@ -4,7 +4,7 @@
 
 ## Why Spark?
 * Speed
-* * In-memory processing
+     - In-memory processing
 * Real-time processing
 * Machine Learning Capabilities
 * Rich Libraries
