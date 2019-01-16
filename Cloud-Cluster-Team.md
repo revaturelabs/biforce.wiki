@@ -1,6 +1,3 @@
-Please describe your purpose.  What you did, How you did it etc.  
-
-
 
 The main objective for the cloud cluster team was to run the spark job (jar) in AWS EMR cluster triggered remotely from a local computer. 
 
