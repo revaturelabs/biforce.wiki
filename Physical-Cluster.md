@@ -177,3 +177,9 @@ Check the cluster ID on two files
 `sudo vim ~/hadoop-2.6.0/datanode/current/VERSION`  
 `sudo vim ~/hadoop-2.6.0/namenode/current/VERSION`  
 If these are different, simply edit the DataNode's version to match the NameNode's version.  
+  
+If the DataNodes are not processing, may need to add the following in their yarn-site.xml file:
+**\<property\>  
+<name\>yarn.resourcemanager.hostname\</name\>  
+<value\>master\</value\>  
+</property\>**  
