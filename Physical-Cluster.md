@@ -115,7 +115,8 @@ Add the following properties between the configuration tags
 <property\>  
 <name\>dfs.datanode.data.dir\</name\>  
 <value\>/home/developer/hadoop-2.6.0/datanode\</value\>  
-</property\>**  
+</property\>  
+</configuration\>**  
 Save and exit the hdfs-site.xml file.  
 20. Copy the template file mapred-site.xml.template as mapred-site.xml  
 to the same directory. This will be on both master and slave nodes.  
