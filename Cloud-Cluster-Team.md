@@ -1,7 +1,10 @@
 Please describe your purpose.  What you did, How you did it etc.  
 The main objective for the cloud cluster team was to run the spark job (jar) in AWS EMR cluster triggered remotely from a local computer. 
 
-There are many way to trigger spark job remotely from a local computer. The method that we used was to call ssh-action from oozie which runs a bash script with "spark-submit" command. The way this method works is that we connect to EMR using ssh-action from oozie<sup>*</sup>. Once connected    
+There are many way to trigger spark job remotely from a local computer. The method that we used was to call ssh-action from oozie which runs a bash script with "spark-submit" command. The way this method works is that we connect to EMR using ssh-action from oozie<sup>*</sup>. Once we are connected, we already have a shell script file in EMR that we run, which has "spark-submit" commands. 
+
+One slight problem with this method is that oozie would not know the status/progress of the spark job. This job would be the final job in the oozie workflow. 
+     
 
 ## How to Configure Cloud Cluster
 
