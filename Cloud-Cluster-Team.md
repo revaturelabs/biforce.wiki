@@ -1,6 +1,6 @@
 Please describe your purpose.  What you did, How you did it etc.  
 
-## Configuration and code to run a spark job in the EMR cluster
+## How to Configure Cloud Cluster
 
 If EMR key is encrypted then decrypt it to allow passwordless ssh login.
 
