@@ -8,7 +8,7 @@
 * Real-time processing
 * Machine Learning Capabilities
 * Rich Libraries
-* * SparkSQL: Help porting existing data loads into a Spark backend with minimal rewriting of the application stack. Only SQL syntax needed.
+     - SparkSQL: Help porting existing data loads into a Spark backend with minimal rewriting of the application stack. Only SQL syntax needed.
 
 ## Spark vs. MapReduce
 
