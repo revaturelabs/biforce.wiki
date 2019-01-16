@@ -57,4 +57,4 @@ Oozie.use.system.libpath = true
 Oozie.action.ssh.allow.user.at.host = true
 ```
 ### Notes: 
-<sup>1</sup> you nedd
+<sup>1</sup> If your pem key is passphrase protected, unecrypt it and move it as id_rsa to ~/.ssh/ . This will allow you to ssh passwordless from the terminal. 
