@@ -31,6 +31,31 @@ Hit _Enter_ when asked "Enter file in which to save the key"
 8. Download Hadoop  
 `wget https://archive.apache.org/dist/hadoop/core/hadoop-2.6.0/hadoop-2.6.0.tar.gz`
 9. Extract Hadoop tar file on all nodes  
-`tar -xf hadoop-2.7.3.tar.gz`
-10. Move extracted hadoop directory to user's home
+`tar -xf hadoop-2.6.0.tar.gz`
+10. Move extracted hadoop directory to user's home  
 `mv hadoop-2.6.0 $HOME/`
+11. Add Hadoop paths in the bash file (.bashrc) on all nodes.  
+`sudo vim .bashrc`  
+In file:  
+**export HADOOP_HOME=$HOME/hadoop-2.6.0**  
+**export HADOOP_CONF_DIR=$HOME/hadoop-2.6.0/etc/hadoop**  
+**export HADOOP_MAPRED_HOME=$HOME/hadoop-2.6.0**  
+**export HADOOP_COMMON_HOME=$HOME/hadoop-2.6.0**  
+**export HADOOP_HDFS_HOME=$HOME/hadoop-2.6.0**  
+**export YARN_HOME=$HOME/hadoop-2.6.0**  
+**export PATH=$PATH:$HOME/hadoop-2.6.0/bin**  
+12. Load these changes into your current shell  
+`source .bashrc`
+13.  Check for the Hadoop version to ensure Hadoop has been installed correctly.  
+`hadoop version`
+14.  Edit the configuration files in the master node  
+`cd ~/hadoop-2.6.0/etc/hadoop`  
+`sudo vim master`  
+Add the following to the master file  
+**master**  
+Exit the master file.  
+Add the following to the slave file
+`sudo vim slaves`
+**master**  
+**slave**  
+Master must be on the first line and slave must be on the second.
