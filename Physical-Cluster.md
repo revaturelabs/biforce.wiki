@@ -37,7 +37,7 @@ Hit _Enter_ when asked "Enter file in which to save the key"
 10. Move extracted hadoop directory to user's home  
 `mv hadoop-2.6.0 ~/`
 11. Add Hadoop paths in the bash file (.bashrc) on all nodes.  
-`sudo vim .bashrc`  
+`sudo vim ~/.bashrc`  
 In file:  
 **export HADOOP_HOME=$HOME/hadoop-2.6.0**  
 **export HADOOP_CONF_DIR=$HOME/hadoop-2.6.0/etc/hadoop**  
@@ -57,7 +57,7 @@ Add the following to the master file
 **master**  
 Save and exit the master file.  
 Add the following to the slave file  
-`sudo vim slaves`  
+`sudo vim ~/hadoop-2.6.0/etc/hadoop/slaves`  
 **master**  
 **slave**  
 Master must be on the first line and slave must be on the second.
@@ -69,34 +69,34 @@ Save and exit the slave file.
 16. Edit core-site.xml file on both master and slave nodes  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/core-site.xml`  
 Add the following property between the configuration tags  
-**<configuration>**  
-**<property>**  
-**    <name>fs.default.name</name>**  
-**    <value>hdfs://master:9000</value>**  
-**</property>**  
-**</configuration>**  
+**\<configuration\>**  
+**\<property\>**  
+**\<name\>fs.default.name\</name\>**  
+**\<value\>hdfs://master:9000\</value\>**  
+**\</property\>**  
+**\</configuration\>**  
 Save and exit the core-site.xml file.  
 17. Edit hdfs-site.xml file on the master node  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/hdfs-site.xml`  
 Add the following properties between the configuration tags  
-**<configuration>**  
-**<property>**  
-**     <name>dfs.replication</name>**  
-**     <value>2</value>**  
-**</property>**  
-**<property>**  
-**     <name>dfs.permissions</name>**  
-**     <value>false</value>**  
-**</property>**  
-**<property>**  
-**     <name>dfs.namenode.name.dir</name>**  
-**     <value>/home/developer/hadoop-2.6.0/namenode</value>**  
-**</property>**  
-**<property>**  
-**     <name>dfs.datanode.data.dir</name>**  
-**     <value>/home/developer/hadoop-2.6.0/datanode</value>**  
-**</property>**  
-**</configuration>**  
+**\<configuration\>**  
+**\<property\>**  
+**\<name\>dfs.replication\</name\>**  
+**\<value\>2\</value\>**  
+**\</property\>**  
+**\<property\>**  
+**\<name\>dfs.permissions\</name\>**  
+**\<value\>false\</value\>**  
+**\</property\>**  
+**\<property\>**  
+**\<name\>dfs.namenode.name.dir\</name\>**  
+**\<value\>/home/developer/hadoop-2.6.0/namenode\</value\>**  
+**\</property\>**  
+**\<property\>**  
+**\<name\>dfs.datanode.data.dir\</name\>**  
+**\<value\>/home/developer/hadoop-2.6.0/datanode\</value\>**  
+**\</property\>**  
+**\</configuration\>**  
 
 
 ..
