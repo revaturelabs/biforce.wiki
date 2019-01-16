@@ -14,7 +14,7 @@
 
 ## Our Process
 1. Load data into OLAP tool
-2. Run SQL queries and filters in OLAP to quickly find indicators
+2. Run SQL queries and filters in OLAP to quickly find indicators(Looking for areas where there was a large gap between pass/fail ratio)
 3. Translate transformations and SQL code into Spark Application
 
 ## Indicators
