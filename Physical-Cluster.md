@@ -153,7 +153,8 @@ Save and exit the yarn-site.xml file.
 `jps`  
 Should have the following running:  
 NameNode, SecondaryNameNode, DataNode, ResourceManager, NodeManager.  
-25. These services can also be viewed through the browser at master:50070/dfshealth.html.  
+25. These services can also be viewed through the browser at  
+_master:50070/dfshealth.html_.  
 26. A file system check can also be performed with  
 `hdfs fsck /`  
 27. There will be no directories in HDFS at this point.  
@@ -162,8 +163,7 @@ To add directories
 `hdfs dfs -mkdir /user/developer/`  
 These are the recommended names.  
 The developer directory is to match with the username but is not required.  
-After these two directories are made then -ls with no arguments will show in these  
-directories by default.  
+After these two directories are made then -ls with no arguments will show these directories by default.  
   
 ### Possible errors  
 If DataNode is not running its possible it has a different cluster ID than the namenode.  
@@ -173,6 +173,3 @@ Check the cluster ID on two files
 `sudo vim ~/hadoop-2.6.0/datanode/current/VERSION`  
 `sudo vim ~/hadoop-2.6.0/namenode/current/VERSION`  
 If these are different, simply edit the DataNode's version to match the NameNode's version.  
-
-
-..
