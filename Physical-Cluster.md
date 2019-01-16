@@ -66,37 +66,37 @@ Master must be on the first line and slave must be on the second.
 Add the following to the first line  
 **slave**  
 Save and exit the slave file.
-16. Edit core-site.xml file on both master and slave nodes
+16. Edit core-site.xml file on both master and slave nodes  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/core-site.xml`  
 Add the following property between the configuration tags  
-**<configuration>**
-**<property>**
-**    <name>fs.default.name</name>**
-**    <value>hdfs://master:9000</value>**
-**</property>**
-**</configuration>**
-Save and exit the core-site.xml file.
-17. Edit hdfs-site.xml file on the master node
-`sudo vim ~/hadoop-2.6.0/etc/hadoop/hdfs-site.xml`
-Add the following properties between the configuration tags
-**<configuration>**
-**<property>**
-**     <name>dfs.replication</name>**
-**     <value>2</value>**
-**</property>**
-**<property>**
-**     <name>dfs.permissions</name>**
-**     <value>false</value>**
-**</property>**
-**<property>**
-**     <name>dfs.namenode.name.dir</name>**
-**     <value>/home/developer/hadoop-2.6.0/namenode</value>**
-**</property>**
-**<property>**
-**     <name>dfs.datanode.data.dir</name>**
-**     <value>/home/developer/hadoop-2.6.0/datanode</value>**
-**</property>**
-**</configuration>**
+**<configuration>**  
+**<property>**  
+**    <name>fs.default.name</name>**  
+**    <value>hdfs://master:9000</value>**  
+**</property>**  
+**</configuration>**  
+Save and exit the core-site.xml file.  
+17. Edit hdfs-site.xml file on the master node  
+`sudo vim ~/hadoop-2.6.0/etc/hadoop/hdfs-site.xml`  
+Add the following properties between the configuration tags  
+**<configuration>**  
+**<property>**  
+**     <name>dfs.replication</name>**  
+**     <value>2</value>**  
+**</property>**  
+**<property>**  
+**     <name>dfs.permissions</name>**  
+**     <value>false</value>**  
+**</property>**  
+**<property>**  
+**     <name>dfs.namenode.name.dir</name>**  
+**     <value>/home/developer/hadoop-2.6.0/namenode</value>**  
+**</property>**  
+**<property>**  
+**     <name>dfs.datanode.data.dir</name>**  
+**     <value>/home/developer/hadoop-2.6.0/datanode</value>**  
+**</property>**  
+**</configuration>**  
 
 
 ..
