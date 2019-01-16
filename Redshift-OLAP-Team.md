@@ -1,11 +1,13 @@
 ![Revature Logo](https://github.com/pjw6193/caliber/raw/master/images/rev-brand.png)
 
-Purpose, goals, blocks, improvements...
-
 The goals of the Redshift/OLAP team are:
 - Set up connection to S3 bucket and store outputs from processing in it.
 - Connect to Redshift and pull data from S3 into a table.
 - Connect Power BI to Redshift and create a report from the data.
+
+Some improvements that could be made in future iterations:
+- In Redshift, find a way to copy from S3 without hard-coding the access keys.
+- Improve metrics to make OLAP reports easier or better.
 
 ## S3
 - To set up access to the S3 bucket:
