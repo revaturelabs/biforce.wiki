@@ -51,8 +51,7 @@ In file:
 13. Check for the Hadoop version to ensure Hadoop has been installed correctly.  
 `hadoop version`
 14. Edit the configuration files in the master node  
-`cd ~/hadoop-2.6.0/etc/hadoop`  
-`sudo vim master`  
+`sudo vim ~/hadoop-2.6.0/etc/hadoop/master`  
 Add the following to the master file  
 **master**  
 Save and exit the master file.  
@@ -101,34 +100,74 @@ Save and exit the hdfs-site.xml file.
 18. Edit hdfs-site.xml file on the slave nodes  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/hdfs-site.xml`  
 Add the following properties between the configuration tags  
-**\<configurtion\>  
+**\<configuration\>  
 <property\>  
 <name\>dfs.replication\</name\>  
 <value\>2\</value\>  
 </property\>  
-<property\>
+<property\>  
 <name\>dfs.permissions\</name\>  
 <value\>false\</value\>  
-</property>  
+</property\>  
 <property\>  
-<name\>dfs.datanode.data.dir\</name\>
-<value\>/home/developer/hadoop-2.6.0/datanode\</value\>
-</property>**  
+<name\>dfs.datanode.data.dir\</name\>  
+<value\>/home/developer/hadoop-2.6.0/datanode\</value\>  
+</property\>**  
 Save and exit the hdfs-site.xml file.  
 19. Copy the template file mapred-site.xml.template as mapred-site.xml  
 to the same directory. This will be on both master and slave nodes.  
-`cd ~/hadoop-2.6.0/etc/hadoop/`  
-`cp mapred-site.xml.template mapred-site.xml`  
-20. Edit this mapred-site.xml file on both master and slave nodes
-`sudo vim mapred-site.xml`  
+`cp ~/hadoop-2.6.0/etc/hadoop/mapred-site.xml.template ~/hadoop-2.6.0/etc/hadoop/mapred-site.xml`  
+20. Edit this mapred-site.xml file on both master and slave nodes  
+`sudo vim ~/hadoop-2.6.0/etc/hadoop/mapred-site.xml`  
 Add the following properties between the configuration tags  
-**\<configuration>  
+**\<configuration\>  
 <property\>  
 <name\>mapreduce.framework.name\</name\>  
 <value\>yarn\</value\>  
-</property\**  
+</property\>**  
 Save and exit the mapred-site.xml file.  
 21. Edit the yarn-site.xml file on both master and slave nodes  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/yarn-site.xml`  
+Add the following properties between the configuration tags  
+**\<configuration\>  
+<property\>  
+<name\>yarn.nodemanager.aux-services\</name\>  
+<value\>mapreduce_shuffle\</value\>  
+</property\>  
+<property\>  
+<name\>yarn.nodemanager.auxservices.mapreduce.shuffle.class\</name\>  
+<value\>org.apache.hadoop.mapred.ShuffleHandler\</value\>  
+</property\>  
+</configuration\>**  
+Save and exit the yarn-site.xml file.  
+22. Format the namenode  
+`hadoop namenode -format`  
+23.  Start the Hadoop services
+`~./sbin/start-all.sh`  
+24. Check services are running  
+`jps`  
+Should have the following running:  
+NameNode, SecondaryNameNode, DataNode, ResourceManager, NodeManager.  
+25. These services can also be viewed through the browser at master:50070/dfshealth.html.  
+26. A file system check can also be performed with  
+`hdfs fsck /`  
+27. There will be no directories in HDFS at this point.  
+To add directories
+`hdfs dfs -mkdir /user/`  
+`hdfs dfs -mkdir /user/developer/`  
+These are the recommended names.  
+The developer directory is to match with the username but is not required.  
+After these two directories are made then -ls with no arguments will show in these  
+directories by default.  
+  
+### Possible errors  
+If DataNode is not running its possible it has a different cluster ID than the namenode.  
+To check this first stop the services  
+`~./sbin/stop-all.sh`  
+Check the cluster ID on two files  
+`sudo vim ~/hadoop-2.6.0/datanode/current/VERSION`  
+`sudo vim ~/hadoop-2.6.0/namenode/current/VERSION`  
+If these are different, simply edit the DataNode's version to match the NameNode's version.  
+
 
 ..
