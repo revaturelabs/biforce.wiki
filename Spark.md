@@ -11,6 +11,12 @@
 * Rich Libraries
 * * SparkSQL: Help porting existing data loads into a Spark backend with minimal rewriting of the application stack. Only SQL syntax needed.
 
+## Spark vs. Hadoop
+
+## Our Process
+1. Load data into OLAP tool for
+2. 
+
 ## Indicators
 Indicators represent analysis on a single battery.
 >Those who scored similarly(+/- 10) on each of the first 3 test types(Verbal,Exam,Project) tests taken in periods 1, 2, and 3
