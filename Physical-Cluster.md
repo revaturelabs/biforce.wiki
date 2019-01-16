@@ -47,7 +47,7 @@ In file:
 **export YARN_HOME=$HOME/hadoop-2.6.0**  
 **export PATH=$PATH:$HOME/hadoop-2.6.0/bin**  
 12. Load these changes into your current shell  
-`source .bashrc`
+`source ~/.bashrc`
 13. Check for the Hadoop version to ensure Hadoop has been installed correctly.  
 `hadoop version`
 14. Edit the configuration files in the master node  
@@ -70,10 +70,10 @@ Save and exit the slave file.
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/core-site.xml`  
 Add the following property between the configuration tags  
 **\<configuration\>**  
-**\<property\>**  
-**\<name\>fs.default.name\</name\>**  
-**\<value\>hdfs://master:9000\</value\>**  
-**\</property\>**  
+**\  <property\>**  
+**\    <name\>fs.default.name\</name\>**  
+**\    <value\>hdfs://master:9000\</value\>**  
+**\  </property\>**  
 **\</configuration\>**  
 Save and exit the core-site.xml file.  
 17. Edit hdfs-site.xml file on the master node  
