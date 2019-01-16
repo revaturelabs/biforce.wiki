@@ -1,6 +1,6 @@
 ![Revature Logo](https://github.com/pjw6193/caliber/raw/master/images/rev-brand.png)
 
-Purpose, goals, difficulies, additions, etc.  
+Purpose, goals, difficulties, additions, etc.  
 
 
 # Installing Hadoop on Xubuntu
@@ -8,6 +8,8 @@ NOTES:
 * _developer_ is the username of the host machine throughout these instructions.
 * Java is already installed on all machines.
 * The versions mentioned here were the most recent at that time.  Be sure to get the most recent versions.
+Grayed out text represents commands in the CLI.
+Bold text represents text in files. 
 1. Find IP address of machine  
 `ifconfig`
 2. Disable firewall restrictions  
@@ -25,15 +27,15 @@ Other helpful commands
 `ssh-keygen -t rsa -P “”`  
 Hit _Enter_ when asked "Enter file in which to save the key"  
 6. Copy SSH key to master node’s authorized keys  
-`cat $HOME/.ssh/id_rsa.pub >> $HOME/.ssh/authorized_keys`
+`cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys`
 7. Copy master node’s SSH key to slave’s authorized keys  
-`ssh-copy-id -i $HOME/.ssh/id_rsa.pub developer@slave`
+`ssh-copy-id -i ~/.ssh/id_rsa.pub developer@slave`
 8. Download Hadoop  
 `wget https://archive.apache.org/dist/hadoop/core/hadoop-2.6.0/hadoop-2.6.0.tar.gz`
 9. Extract Hadoop tar file on all nodes  
 `tar -xf hadoop-2.6.0.tar.gz`
 10. Move extracted hadoop directory to user's home  
-`mv hadoop-2.6.0 $HOME/`
+`mv hadoop-2.6.0 ~/`
 11. Add Hadoop paths in the bash file (.bashrc) on all nodes.  
 `sudo vim .bashrc`  
 In file:  
@@ -46,16 +48,55 @@ In file:
 **export PATH=$PATH:$HOME/hadoop-2.6.0/bin**  
 12. Load these changes into your current shell  
 `source .bashrc`
-13.  Check for the Hadoop version to ensure Hadoop has been installed correctly.  
+13. Check for the Hadoop version to ensure Hadoop has been installed correctly.  
 `hadoop version`
-14.  Edit the configuration files in the master node  
+14. Edit the configuration files in the master node  
 `cd ~/hadoop-2.6.0/etc/hadoop`  
 `sudo vim master`  
 Add the following to the master file  
 **master**  
-Exit the master file.  
-Add the following to the slave file
-`sudo vim slaves`
+Save and exit the master file.  
+Add the following to the slave file  
+`sudo vim slaves`  
 **master**  
 **slave**  
 Master must be on the first line and slave must be on the second.
+15. Edit slaves file on the slave nodes  
+`sudo vim ~/hadoop-2.6.0/etc/hadoop/slaves`  
+Add the following to the first line  
+**slave**  
+Save and exit the slave file.
+16. Edit core-site.xml file on both master and slave nodes
+`sudo vim ~/hadoop-2.6.0/etc/hadoop/core-site.xml`  
+Add the following property between the configuration tags  
+**<configuration>**
+**<property>**
+**    <name>fs.default.name</name>**
+**    <value>hdfs://master:9000</value>**
+**</property>**
+**</configuration>**
+Save and exit the core-site.xml file.
+17. Edit hdfs-site.xml file on the master node
+`sudo vim ~/hadoop-2.6.0/etc/hadoop/hdfs-site.xml`
+Add the following properties between the configuration tags
+**<configuration>**
+**<property>**
+**     <name>dfs.replication</name>**
+**     <value>2</value>**
+**</property>**
+**<property>**
+**     <name>dfs.permissions</name>**
+**     <value>false</value>**
+**</property>**
+**<property>**
+**     <name>dfs.namenode.name.dir</name>**
+**     <value>/home/developer/hadoop-2.6.0/namenode</value>**
+**</property>**
+**<property>**
+**     <name>dfs.datanode.data.dir</name>**
+**     <value>/home/developer/hadoop-2.6.0/datanode</value>**
+**</property>**
+**</configuration>**
+
+
+..
