@@ -29,7 +29,7 @@ Hit _Enter_ when asked "Enter file in which to save the key"
 6. Copy SSH key to master node’s authorized keys  
 `cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys`
 7. Copy master node’s SSH key to slave’s authorized keys  
-`ssh-copy-id -i ~/.ssh/id_rsa.pub developer@slave`
+`ssh-copy-id -i ~/.ssh/id_rsa.pub <username>@<slave node IP address>`  
 8. Download Hadoop  
 `wget https://archive.apache.org/dist/hadoop/core/hadoop-2.6.0/hadoop-2.6.0.tar.gz`
 9. Extract Hadoop tar file on all nodes  
@@ -38,7 +38,7 @@ Hit _Enter_ when asked "Enter file in which to save the key"
 `mv hadoop-2.6.0 ~/`
 11. Add Hadoop paths in the bash file (.bashrc) on all nodes.  
 `sudo vim ~/.bashrc`  
-In file:  
+Add the following paths in the .bashrc file  
 **export HADOOP_HOME=$HOME/hadoop-2.6.0**  
 **export HADOOP_CONF_DIR=$HOME/hadoop-2.6.0/etc/hadoop**  
 **export HADOOP_MAPRED_HOME=$HOME/hadoop-2.6.0**  
@@ -46,26 +46,29 @@ In file:
 **export HADOOP_HDFS_HOME=$HOME/hadoop-2.6.0**  
 **export YARN_HOME=$HOME/hadoop-2.6.0**  
 **export PATH=$PATH:$HOME/hadoop-2.6.0/bin**  
+Save and exit the .bashrc file.  
 12. Load these changes into your current shell  
 `source ~/.bashrc`
 13. Check for the Hadoop version to ensure Hadoop has been installed correctly.  
 `hadoop version`
-14. Edit the configuration files in the master node  
+14. Edit the master file in the master node  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/master`  
 Add the following to the master file  
 **master**  
 Save and exit the master file.  
-Add the following to the slave file  
+15. Edit the slave file in the master node  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/slaves`  
+Add the following to the slave file  
 **master**  
 **slave**  
 Master must be on the first line and slave must be on the second.
-15. Edit slaves file on the slave nodes  
+Save and exit the slave file.  
+16. Edit slaves file on the slave nodes  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/slaves`  
 Add the following to the first line  
 **slave**  
 Save and exit the slave file.
-16. Edit core-site.xml file on both master and slave nodes  
+17. Edit core-site.xml file on both master and slave nodes  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/core-site.xml`  
 Add the following property between the configuration tags  
 **\<configuration\>  
@@ -75,7 +78,7 @@ Add the following property between the configuration tags
 </property\>  
 </configuration\>**  
 Save and exit the core-site.xml file.  
-17. Edit hdfs-site.xml file on the master node  
+18. Edit hdfs-site.xml file on the master node  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/hdfs-site.xml`  
 Add the following properties between the configuration tags  
 **\<configuration\>  
@@ -97,7 +100,7 @@ Add the following properties between the configuration tags
 </property\>  
 </configuration\>**  
 Save and exit the hdfs-site.xml file.  
-18. Edit hdfs-site.xml file on the slave nodes  
+19. Edit hdfs-site.xml file on the slave nodes  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/hdfs-site.xml`  
 Add the following properties between the configuration tags  
 **\<configuration\>  
@@ -114,10 +117,10 @@ Add the following properties between the configuration tags
 <value\>/home/developer/hadoop-2.6.0/datanode\</value\>  
 </property\>**  
 Save and exit the hdfs-site.xml file.  
-19. Copy the template file mapred-site.xml.template as mapred-site.xml  
+20. Copy the template file mapred-site.xml.template as mapred-site.xml  
 to the same directory. This will be on both master and slave nodes.  
 `cp ~/hadoop-2.6.0/etc/hadoop/mapred-site.xml.template ~/hadoop-2.6.0/etc/hadoop/mapred-site.xml`  
-20. Edit this mapred-site.xml file on both master and slave nodes  
+21. Edit this mapred-site.xml file on both master and slave nodes  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/mapred-site.xml`  
 Add the following properties between the configuration tags  
 **\<configuration\>  
@@ -126,7 +129,7 @@ Add the following properties between the configuration tags
 <value\>yarn\</value\>  
 </property\>**  
 Save and exit the mapred-site.xml file.  
-21. Edit the yarn-site.xml file on both master and slave nodes  
+22. Edit the yarn-site.xml file on both master and slave nodes  
 `sudo vim ~/hadoop-2.6.0/etc/hadoop/yarn-site.xml`  
 Add the following properties between the configuration tags  
 **\<configuration\>  
@@ -140,9 +143,9 @@ Add the following properties between the configuration tags
 </property\>  
 </configuration\>**  
 Save and exit the yarn-site.xml file.  
-22. Format the namenode  
+23. Format the namenode  
 `hadoop namenode -format`  
-23.  Start the Hadoop services
+24.  Start the Hadoop services
 `~./sbin/start-all.sh`  
 24. Check services are running  
 `jps`  
