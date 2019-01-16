@@ -13,8 +13,9 @@
 ## Spark vs. Hadoop
 
 ## Our Process
-1. Load data into OLAP tool for
-2. 
+1. Load data into OLAP tool
+2. Run SQL queries and filters in OLAP to quickly find indicators
+3. Translate transformations and SQL code into Spark Application
 
 ## Indicators
 Indicators represent analysis on a single battery.
