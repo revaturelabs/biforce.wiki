@@ -2,13 +2,21 @@
 
 ## Responsibilities
 
-Our Responsibilities consisted of initial cleansing of the data through Sqoop importing tables from Caliber Database into HDFS filtering only specific columns, Sqoop exporting the data into MySQL, performing complex queries on the tables to join the results into one usable result, then Sqoop importing the final table back in HDFS. This entire process also needed to be automated in Oozie.
+The ETL is tasked with initial cleansing of the data files obtained from Caliber and creation of a final table containing relevant columns for processing. The process is as follows:
+
+1. Import raw data from Caliber to HDFS
+2. Create tables in MySQL to hold the given data
+3. Create table to hold data for the final table
+4. Extract relevant columns for processing and insert relevant data into final table
+5. Export final table to HDFS
+
+Lastly, the process needs to be automated via an Oozie workflow. 
 
 ## Goals
 
-1. Because we didn't have access to Caliber, we needed immediate access to test tables which were provided to us through our team leads.
+1. Obtain data stored in Caliber 
 
-2. Create Tables in MySQL defining a workable schema to work with each data type.
+2. Create tables in MySQL with a workable schema to properly store the data
 
 3. Create Sqoop commands for all export and import commands.
 
@@ -16,15 +24,15 @@ Our Responsibilities consisted of initial cleansing of the data through Sqoop im
 
 5. Test all Sqoop commands on local machine.
 
-6. Coordinate with Oozie team to switch Sqoop jobs over into Oozie actions.
+6. Coordinate with Oozie team to convert Sqoop jobs into Oozie actions.
 
-7. Figure out how to encrypt passwords to implement Sqoop commands to import from Caliber.
+7. Encrypt passwords to implement Sqoop commands to import from Caliber.
 
 8. Add Caliber Sqoop imports into Oozie.
 
 ## Procedures
 
-1. Create Database and Tables in MySQL database using below commands: 
+1. Create database and tables in MySQL database using below commands: 
 
 	```SQL
 	CREATE DATABASE BATTERY_STAGING;
@@ -44,7 +52,7 @@ Our Responsibilities consisted of initial cleansing of the data through Sqoop im
 	CREATE TABLE BATTERY_ASSESSMENT (ASSESSMENT_ID INT, RAW_SCORE INT, ASSESSMENT_TYPE VARCHAR(20), WEEK_NUMBER INT, BATCH_ID INT, ASSESSMENT_CATEGORY INT, INDEX(ASSESSMENT_ID, BATCH_ID));
 	```
 	
-2. Create Sqoop job on the machine that will perform Oozie. Connect, username, and password will vary:
+2. Create Sqoop jobs on the machine that will perform Oozie. Connect, username, and password will vary:
 	
 	```SQL
 	sqoop job \ 
