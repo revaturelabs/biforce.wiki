@@ -1,11 +1,11 @@
 # Responsibilities 
 The objective of the cloud cluster team is to run the Spark job (jar) on the AWS EMR cluster triggered remotely from a local computer. 
 
-We developed an ssh action in Oozie on a local machine which runs a bash script on the EMR cluster. The bash script contains the "spark-submit" command and uploads the output to an AWS S3 bucket. 
+We developed an ssh action in Oozie on a local machine that runs a bash script on the EMR cluster. The bash script contains the "spark-submit" command and uploads the output to an AWS S3 bucket. 
 
-We connect to EMR using ssh-action from ```oozie<sup>1</sup>```. Once a connection has been established, a prepared shell script will run the ```spark-submit``` commands on the EMR. Make sure that the Spark jar and input files for the Spark job needs to be present within the AWS EMR cluster before executing the job. The output of the Spark job is migrated to a S3 bucket for visual analysis via an OLAP team.
+We connect to EMR using ssh-action from ```oozie<sup>1</sup>```. Once a connection has been established, a prepared shell script will run the ```spark-submit``` commands on the EMR. Make sure that the Spark jar and input files for the Spark job are present within the AWS EMR cluster before executing the job. The output of the Spark job is then migrated to a S3 bucket for visual analysis via an OLAP team.
 
-Keep in mind Oozie is not aware of the status/progress of the Spark job running in EMR. Therefore, it will run "infinitely" from Oozie's perspective as there there is no feedback from the cluster to notify Oozie that it has finished. As such, this job needs to be the **final** job in the Oozie workflow. 
+Keep in mind Oozie is not aware of the status/progress of the Spark job running in EMR. Therefore, it will run "infinitely" from Oozie's perspective as there there is no feedback from the cluster to notify Oozie that it has finished running. As such, this job needs to be the **final** job in the Oozie workflow. 
      
 
 ## Configuring the Cloud Cluster
