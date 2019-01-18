@@ -1,11 +1,11 @@
 # Responsibilities 
-The objective of the cloud cluster team is to run the Spark job (jar) in AWS EMR cluster triggered remotely from a local computer. 
+The objective of the cloud cluster team is to run the Spark job (jar) on the AWS EMR cluster triggered remotely from a local computer. 
 
-There are many ways to trigger Spark job remotely from a local computer within AWS EMR. We developed an ssh action in Oozie on a local machine which runs a bash script on the EMR cluster. The bash script contains the "spark-submit" command and uploads the output to an AWS s3 bucket. 
+We developed an ssh action in Oozie on a local machine which runs a bash script on the EMR cluster. The bash script contains the "spark-submit" command and uploads the output to an AWS S3 bucket. 
 
-We connect to EMR using ssh-action from oozie<sup>1</sup>. Once a connection has been established, a prepared shell script is run on the EMR which has "spark-submit" commands. Spark Jar, and input files for Spark job have been put in place within the AWS EMR cluster. The output of this Spark job is migrated to a S3 bucket for visual analysis via an OLAP team.
+We connect to EMR using ssh-action from ```oozie<sup>1</sup>```. Once a connection has been established, a prepared shell script will run the ```spark-submit``` commands on the EMR. Make sure that the Spark jar and input files for the Spark job needs to be present within the AWS EMR cluster before executing the job. The output of the Spark job is migrated to a S3 bucket for visual analysis via an OLAP team.
 
-One slight problem with this method is that Oozie would not know the status/progress of the Spark job running in EMR. Hence, it runs "infinitely" from the perspective of Oozie. As such, this job needs to be the **final** job in the Oozie workflow. 
+Keep in mind Oozie is not aware of the status/progress of the Spark job running in EMR. Therefore, it will run "infinitely" from Oozie's perspective as there there is no feedback from the cluster to notify Oozie that it has finished. As such, this job needs to be the **final** job in the Oozie workflow. 
      
 
 ## Configuring the Cloud Cluster
@@ -54,4 +54,4 @@ Oozie.use.system.libpath = true
 Oozie.action.ssh.allow.user.at.host = true
 ```
 ### Notes: 
-<sup>1</sup> If your pem key is passphrase protected, unecrypt it. Move unecrypted pem file as id_rsa to ~/.ssh/ in your local machine. This will allow you to ssh passwordless from the terminal. 
+<sup>1</sup> If your pem key is passphrase protected, decrypt it and move unecrypted pem file as id_rsa to ~/.ssh/ in your local machine. This will allow you to ssh passwordless from the terminal. 
