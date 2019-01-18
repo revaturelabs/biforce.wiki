@@ -54,4 +54,4 @@ Oozie.use.system.libpath = true
 Oozie.action.ssh.allow.user.at.host = true
 ```
 ### Notes: 
-<sup>1</sup> If your pem key is passphrase protected, decrypt it and move unecrypted pem file as id_rsa to ~/.ssh/ in your local machine. This will allow you to ssh passwordless from the terminal. 
+<sup>1</sup> If your pem key is password protected, decrypt it and move the decrypted pem file as id_rsa to ~/.ssh/ on your local machine. This will allow you to ssh into the cluster from the terminal without a password. 
