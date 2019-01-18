@@ -61,4 +61,7 @@ oozie job -oozie http://sandbox-hdp.hortonworks.com:11000/oozie -config <local p
 ```
 
 ## Results and Future Iterations
-...
+* Fully automated ETL process of the workflow
+* Spark action runs locally on Hortonworks
+* Documentation and code for a working Oozie coordinator
+* Future: fully automate the entire process from Caliber to Redshift
