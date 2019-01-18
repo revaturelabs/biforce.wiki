@@ -1,3 +1,0 @@
-Oozie team goal
-
-Documentation.
