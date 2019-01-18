@@ -1,4 +1,4 @@
-![Biforce Brand](https://github.com/revaturelabs/biforce/blob/Development/images/biforce-brand.png)
+![Biforce Brand](https://github.com/revaturelabs/biforce/blob/dev/images/biforce-brand.png)
 
 ## ETL Team
 
