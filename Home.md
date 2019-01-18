@@ -1,4 +1,4 @@
-![Revature Logo](https://github.com/pjw6193/caliber/raw/master/images/rev-brand.png)
+![Biforce Brand](https://github.com/revaturelabs/biforce/blob/Development/images/biforce-brand.png)
 
 ## Biforce 
 
