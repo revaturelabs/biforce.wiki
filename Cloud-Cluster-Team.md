@@ -1,3 +1,5 @@
+![Biforce Brand](https://github.com/revaturelabs/biforce/blob/Development/images/biforce-brand.png)
+
 # Responsibilities 
 The objective of the cloud cluster team is to run the Spark job (jar) on the AWS EMR cluster triggered remotely from a local computer. 
 
