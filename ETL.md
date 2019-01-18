@@ -1,3 +1,5 @@
+![Biforce Brand](https://github.com/revaturelabs/biforce/blob/Development/images/bifor
+
 ## ETL Team
 
 ## Responsibilities
