@@ -54,7 +54,7 @@ Lastly, the process needs to be automated via an Oozie workflow.
 	CREATE TABLE BATTERY_ASSESSMENT (ASSESSMENT_ID INT, RAW_SCORE INT, ASSESSMENT_TYPE VARCHAR(20), WEEK_NUMBER INT, BATCH_ID INT, ASSESSMENT_CATEGORY INT, INDEX(ASSESSMENT_ID, BATCH_ID));
 	```
 	
-2. Create Sqoop jobs on the machine that will perform Oozie. Connect, username, and password will vary:
+2. Create Sqoop jobs that will be run in an Oozie workflow. Keep in mind that the connection address and login credentials will vary.
 	
 	```SQL
 	sqoop job \ 
@@ -150,14 +150,14 @@ Lastly, the process needs to be automated via an Oozie workflow.
 	AND G.BATCH_ID = B.BATCH_ID
 	AND Q.QC_STATUS IS NOT NULL;"
 
-3. Create an encrypted password to connect to Caliber. You will be prompted to enter the password when you run the below command. Refer to link (https://www.ericlin.me/2015/06/securely-managing-passwords-in-sqoop/) for reference: 
+3. Create an encrypted password for connection to Caliber. You will be prompted to enter the password when you run the below command. Refer to link (https://www.ericlin.me/2015/06/securely-managing-passwords-in-sqoop/) for reference: 
 
 ```
-	hadoop credential create mydb.password.alias -provider jceks://hdfs/user/root/mysql.password.jceks
+hadoop credential create mydb.password.alias -provider jceks://hdfs/user/root/mysql.password.jceks
 ```
 	
-4. Refer to Oozie workflow for automated Sqoop commands. Remember the above commands must be completed before the Oozie workflow will work!
+4. Refer to Oozie workflow for automated Sqoop commands. Remember the above commands must be completed **before** the Oozie workflow will work!
 
 ## Results
 
-We were able to successfully run all the Sqoop tasks through Oozie using Hortonworks. One of the major drawbacks was processing the initial complex query on MySQL but this issue was resolved by adding INDEXs on the columns that were used in the WHERE clause. 
+We were able to successfully run all the Sqoop tasks through Oozie using Hortonworks. One of the major drawbacks was processing the initial complex query on MySQL but this issue was resolved by adding INDEXs on the columns that were used in the WHERE clause to speed up querying speed. 
